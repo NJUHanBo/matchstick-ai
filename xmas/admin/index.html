@@ -103,7 +103,7 @@
 
     <div class="card">
       <h2>二、邀请达标名单</h2>
-      <p class="tip" id="mulled-summary">邀请 ≥ 1 位朋友领证，到店享热红酒或圣诞酸奶第二份半价，或时间胶囊信升级火漆封口与圣诞小挂件。</p>
+      <p class="tip" id="mulled-summary">邀请 ≥ 1 位朋友领证，到店点无酒精热红酒或圣诞酸奶享第二份半价。</p>
       <div id="qualified-list"></div>
     </div>
 
@@ -181,12 +181,12 @@
     }).join('') || '<div class="row" style="color:#766a5d">暂时还没有摊位报名</div>';
 
     var q = data.qualified || [];
-    $('mulled-summary').textContent = '邀请 ≥ 1 位朋友领证共 ' + q.length + ' 位（到店享第二份半价或火漆升级）';
+    $('mulled-summary').textContent = '邀请 ≥ 1 位朋友领证共 ' + q.length + ' 位（到店享热红酒或圣诞酸奶第二份半价）';
     $('qualified-list').innerHTML = q.map(function (x) {
       return '<div class="row"><div class="row-top">' +
         '<div><b>' + pad4(x.no) + '</b> ' + esc(x.cn) + (x.old_no ? ' <span class="tag">老朋友</span>' : '') +
         ' · 已邀 <b>' + x.invites + '</b> 人</div>' +
-        '<span class="tag approved">可享半价 / 火漆升级</span>' +
+        '<span class="tag approved">可享第二份半价</span>' +
         '</div></div>';
     }).join('') || '<div class="row" style="color:#766a5d">暂时还没有带邀请记录的朋友</div>';
   }

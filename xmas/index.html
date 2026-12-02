@@ -740,9 +740,9 @@
     <img src="./assets/poster.jpg" alt="奇奇妙妙屋 2026 圣诞月海报：点亮圣诞树">
   </div>
 
-  <!-- 亮灯倒计时 + 三格一眼看懂十二月 -->
+  <!-- 亮灯倒计时 + 四个周末导览 -->
   <section class="prelude">
-    <p class="prelude-kicker" id="count-note">距 12.25 晚 19:00 亮灯还有</p>
+    <p class="prelude-kicker" id="count-note">距 12.25 晚亮灯 · 圣诞老人发礼物还有</p>
     <div class="count" id="count-box">
       <div><b id="d">--</b><span>天</span></div>
       <div><b id="h">--</b><span>时</span></div>
@@ -784,7 +784,7 @@
       </div>
 
       <h2>预约 12.25 亮灯夜</h2>
-      <p class="note" style="margin-top:0" id="keepers-note">免费领一张带编号的电子圣诞证，邀请 1 位朋友领证可享第二份半价或升级火漆</p>
+      <p class="note" style="margin-top:0" id="keepers-note">12.25—27 圣诞老人背着几十份盲盒到店发礼物，任意点单或带小礼物来换都能领。先领张编号圣诞证吧。</p>
       <div class="reg-row">
         <input id="codename" class="field" maxlength="12" placeholder="写下你的昵称">
         <button id="reg-btn" class="btn">领证</button>
@@ -815,7 +815,7 @@
           <b>邀请 1 位朋友领证</b>
           <span class="pill" id="tier1-pill">0 / 1</span>
         </div>
-        <p>到店点无酒精热红酒或圣诞酸奶，第二份半价；也可以选择把你的时间胶囊信免费升级成火漆封口，再配一个圣诞小挂件。</p>
+        <p>到店点无酒精热红酒或圣诞酸奶，第二份半价。</p>
       </div>
       <p class="note" style="text-align:left">点右上角「···」直接转发给朋友，链接里已经带上你的编号；也可以复制下面的链接。</p>
       <div class="copy-row">
@@ -1147,8 +1147,8 @@
         '欢迎回来，万圣节猎人 ' + pad4(oldH.no) + '「' + oldH.codename + '」。12.25 晚 19:00，一起来点亮门外的圣诞树吧。';
     }
     $('keepers-note').textContent = keepers
-      ? ('已有 ' + keepers + ' 位朋友预约，电子圣诞证免费领')
-      : '免费领一张带编号的电子圣诞证，邀请 1 位朋友领证可享第二份半价或升级火漆';
+      ? ('已有 ' + keepers + ' 位朋友领了圣诞证 · 12.25—27 来找圣诞老人领盲盒')
+      : '12.25—27 圣诞老人背着几十份盲盒到店发礼物，任意点单或带小礼物来换都能领。先领张编号圣诞证吧。';
 
     if (me) {
       $('b-no').textContent = 'No. ' + String(me.no).padStart(4, '0');
