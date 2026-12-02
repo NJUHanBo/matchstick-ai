@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>点亮圣诞树 · 奇奇妙妙屋 2026 圣诞月</title>
+<meta name="description" content="12.05—27 挂树寄信喝热红酒 · 12.19—20 圣诞微型市集 · 12.25 晚七点亮灯与圣诞老人发盲盒。">
+<meta property="og:title" content="点亮圣诞树 · 奇奇妙妙屋 2026 圣诞月">
+<meta property="og:description" content="12.19—20 圣诞市集，12.25 晚七点门外大树亮灯，圣诞老人背着几十份盲盒亲自到店发礼与换礼。">
+<meta property="og:image" content="/xmas/assets/share.jpg">
+<meta name="theme-color" content="#10192b">
+<style>
+  :root {
+    --bg: #10192b;
+    --bg-deep: #0b1220;
+    --ink: #f6ecd6;
+    --ink-soft: #e2d6bc;
+    --gold: #ecc678;
+    --gold-soft: #cfa457;
+    --muted: #9eb0cb;
+    --berry: #b8292e;
+    --card: rgba(22, 34, 56, .76);
+    --line: rgba(236, 198, 120, .28);
+    --line-soft: rgba(236, 198, 120, .14);
+    --serif: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: var(--bg); color-scheme: dark; }
+  body {
+    font-family: var(--serif);
+    color: var(--ink);
+    background:
+      radial-gradient(ellipse at 50% 0%, #1c2c4a 0%, var(--bg) 52%, var(--bg-deep) 100%) fixed;
+    line-height: 1.85;
+    -webkit-font-smoothing: antialiased;
+    max-width: 560px;
+    margin: 0 auto;
+    overflow-x: hidden;
+  }
+  img { display: block; max-width: 100%; }
+  [hidden] { display: none !important; }
+  a { color: var(--gold); text-decoration: none; }
+  button { font-family: inherit; cursor: pointer; }
+  .share-thumb { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+  .demo-bar {
+    position: sticky; top: 0; z-index: 30;
+    background: rgba(11, 18, 32, .94);
+    border-bottom: 1px solid var(--line);
+    color: var(--gold);
+    text-align: center;
+    font-family: var(--sans);
+    font-size: 12px;
+    padding: 6px 12px;
+  }
+
+  /* ===== 首屏电影级主视觉 ===== */
+  .hero { position: relative; background: var(--bg); }
+  .hero img { width: 100%; height: auto; }
+  .hero::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 22%;
+    background: linear-gradient(to bottom, rgba(16, 25, 43, 0), rgba(16, 25, 43, .72) 64%, var(--bg) 100%);
+    pointer-events: none;
+  }
+
+  section { padding: 20px 20px; }
+
+  /* 紧接海报的简洁亮灯倒计时 */
+  .prelude {
+    padding-top: 2px;
+    padding-bottom: 12px;
+    text-align: center;
+  }
+  .prelude-kicker {
+    color: var(--gold);
+    font-size: 13px;
+    letter-spacing: .32em;
+    margin-bottom: 10px;
+  }
+  .count {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 0 auto 12px;
+  }
+  .count div {
+    min-width: 62px;
+    text-align: center;
+    padding: 9px 4px 6px;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    background: rgba(11, 18, 32, .68);
+  }
+  .count b {
+    display: block;
+    font-size: 27px;
+    line-height: 1.1;
+    color: #fff3d2;
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 0 12px rgba(236, 198, 120, .35);
+  }
+  .count span {
+    font-family: var(--sans);
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: .1em;
+  }
+
+  /* 一眼看懂的总览导览条 */
+  .roadmap {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 14px;
+    text-align: left;
+  }
+  .rm-item {
+    border: 1px solid var(--line-soft);
+    background: rgba(16, 26, 44, .64);
+    border-radius: 5px;
+    padding: 9px 8px;
+  }
+  .rm-item.hot {
+    border-color: rgba(236, 198, 120, .48);
+    background: rgba(184, 41, 46, .18);
+  }
+  .rm-tag {
+    display: block;
+    font-family: var(--sans);
+    font-size: 10.5px;
+    color: var(--gold);
+    letter-spacing: .04em;
+    margin-bottom: 2px;
+  }
+  .rm-item b {
+    display: block;
+    font-size: 13px;
+    line-height: 1.4;
+    color: #fff6df;
+    font-weight: 700;
+  }
+  .rm-item span {
+    display: block;
+    font-family: var(--sans);
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.45;
+    margin-top: 2px;
+  }
+
+  /* ===== 卡片与按钮 ===== */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 20px 18px;
+    box-shadow: 0 12px 34px rgba(4, 8, 18, .35);
+  }
+  h2 {
+    font-size: 18px;
+    color: var(--gold);
+    letter-spacing: .24em;
+    text-align: center;
+    margin-bottom: 10px;
+    font-weight: 700;
+  }
+  .note {
+    text-align: center;
+    font-family: var(--sans);
+    color: var(--muted);
+    font-size: 12.5px;
+    line-height: 1.7;
+    margin-top: 10px;
+  }
+
+  .btn {
+    display: block;
+    width: 100%;
+    margin-top: 12px;
+    padding: 12px 16px;
+    border: 1px solid rgba(255, 214, 138, .65);
+    border-radius: 5px;
+    background: linear-gradient(180deg, #bc2d32 0%, #7d151a 100%);
+    color: #fff6df;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: .16em;
+    box-shadow: 0 4px 18px rgba(184, 41, 46, .38);
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn:disabled { opacity: .55; cursor: not-allowed; }
+  .btn.ghost {
+    background: rgba(16, 25, 43, .55);
+    border-color: var(--line);
+    color: var(--gold);
+    box-shadow: none;
+    font-size: 14.5px;
+    font-weight: 400;
+    letter-spacing: .12em;
+  }
+  .btn.warm-gold {
+    background: linear-gradient(180deg, #d7a64d 0%, #a57526 100%);
+    border-color: #ffe2a4;
+    color: #1a1208;
+    box-shadow: 0 4px 16px rgba(215, 166, 77, .3);
+  }
+
+  .field {
+    width: 100%;
+    padding: 11px 13px;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    background: rgba(10, 17, 30, .78);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 16px;
+  }
+  .field::placeholder { color: #7183a0; }
+  .field:focus { outline: none; border-color: var(--gold); }
+
+  /* ===== 亮灯夜预约与电子圣诞证 ===== */
+  .reg-row { display: flex; gap: 8px; margin-top: 10px; }
+  .reg-row .field { flex: 1; min-width: 0; text-align: center; letter-spacing: .06em; }
+  .reg-row .btn { flex: none; width: 92px; margin-top: 0; padding: 0; letter-spacing: .12em; font-size: 15.5px; }
+
+  .old-banner {
+    margin-bottom: 14px;
+    padding: 12px 14px;
+    border: 1px dashed rgba(236, 198, 120, .48);
+    border-radius: 5px;
+    background: rgba(184, 41, 46, .16);
+    text-align: center;
+  }
+  .old-banner p { font-size: 13.5px; color: #fae8c8; line-height: 1.75; }
+  .old-banner .btn { margin-top: 10px; padding: 9px 14px; font-size: 14px; letter-spacing: .1em; }
+
+  .link-line {
+    text-align: center;
+    margin-top: 10px;
+    font-family: var(--sans);
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .link-btn {
+    background: none; border: 0; padding: 0;
+    color: var(--gold);
+    font-family: var(--sans);
+    font-size: 12.5px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .badge {
+    position: relative;
+    padding: 24px 20px 18px;
+    border: 1.5px solid var(--gold);
+    border-radius: 7px;
+    text-align: center;
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(184, 41, 46, .34), rgba(17, 27, 46, .95) 68%);
+    box-shadow: 0 0 28px rgba(236, 198, 120, .16), 0 14px 36px rgba(0, 0, 0, .45);
+  }
+  .badge::before {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border: 1px solid rgba(236, 198, 120, .3);
+    border-radius: 4px;
+    pointer-events: none;
+  }
+  .badge .t { color: var(--gold); letter-spacing: .38em; font-size: 12.5px; }
+  .badge .no {
+    font-size: 42px;
+    font-weight: 900;
+    letter-spacing: .06em;
+    line-height: 1.25;
+    margin: 6px 0 2px;
+    color: #fff4d6;
+    text-shadow: 0 0 16px rgba(236, 198, 120, .38);
+  }
+  .badge .cn { font-size: 21px; color: var(--ink); }
+  .badge .old-line {
+    margin-top: 6px;
+    font-family: var(--sans);
+    font-size: 12.5px;
+    color: var(--gold);
+  }
+  .badge .sub {
+    font-family: var(--sans);
+    color: var(--muted);
+    font-size: 12.5px;
+    margin-top: 8px;
+  }
+  .old-stamp {
+    position: absolute;
+    right: 14px; top: 14px;
+    border: 2px solid rgba(236, 198, 120, .85);
+    background: rgba(140, 22, 26, .9);
+    color: #fff3d2;
+    padding: 3px 8px;
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: .06em;
+    transform: rotate(9deg);
+    border-radius: 3px;
+  }
+
+  /* 邀请同行礼遇 */
+  .tier {
+    border: 1px solid var(--line-soft);
+    background: rgba(11, 18, 32, .52);
+    border-radius: 5px;
+    padding: 12px 14px;
+    margin-top: 10px;
+  }
+  .tier.done {
+    border-color: rgba(236, 198, 120, .55);
+    background: rgba(33, 77, 61, .34);
+  }
+  .tier-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .tier-head b { color: var(--gold); font-size: 14.5px; }
+  .pill {
+    display: inline-block;
+    padding: 1px 10px;
+    border: 1px solid var(--line);
+    border-radius: 99px;
+    color: var(--gold);
+    background: rgba(16, 25, 43, .7);
+    font-family: var(--sans);
+    font-size: 11.5px;
+    white-space: nowrap;
+  }
+  .tier.done .pill {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: #161008;
+    font-weight: 700;
+  }
+  .tier p {
+    font-family: var(--sans);
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.72;
+  }
+  .copy-row { display: flex; gap: 8px; margin-top: 10px; }
+  .copy-row .field { flex: 1; font-size: 12px; font-family: var(--sans); padding: 9px 10px; }
+  .copy-row .btn { flex: none; width: 72px; margin-top: 0; padding: 0; font-size: 13.5px; }
+
+  /* ===== 刊首小记 ===== */
+  .story { padding: 14px 24px 6px; }
+  .story-kicker {
+    text-align: center;
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: .38em;
+    margin-bottom: 12px;
+    opacity: .9;
+  }
+  .story p {
+    margin: 0 0 .95em;
+    font-size: 15.5px;
+    text-indent: 2em;
+    color: var(--ink-soft);
+  }
+
+  /* ===== 分层清楚的三幕电影绘本 ===== */
+  .acts {
+    padding: 12px 18px 20px;
+    display: grid;
+    gap: 32px;
+  }
+  .act-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .act-badge {
+    flex: none;
+    font-family: var(--sans);
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    padding: 2px 9px;
+    border-radius: 3px;
+    background: rgba(236, 198, 120, .14);
+    border: 1px solid var(--line);
+    color: var(--gold);
+  }
+  .act-badge.peak {
+    background: rgba(184, 41, 46, .85);
+    border-color: rgba(255, 214, 138, .6);
+    color: #fff6df;
+  }
+  .act-when {
+    font-family: var(--sans);
+    font-size: 12.5px;
+    color: var(--muted);
+    letter-spacing: .04em;
+  }
+  .act-frame {
+    position: relative;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, .48);
+    background: var(--bg-deep);
+  }
+  .act-frame img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+  .act-frame::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 36%;
+    background: linear-gradient(to bottom, transparent, rgba(11, 18, 32, .88));
+    pointer-events: none;
+  }
+  .act-title {
+    position: absolute;
+    left: 14px; right: 14px; bottom: 11px;
+    z-index: 2;
+    font-size: 19px;
+    color: #fff6df;
+    letter-spacing: .12em;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, .75);
+  }
+  .act-body {
+    padding: 13px 4px 0;
+  }
+  .act-list {
+    list-style: none;
+    display: grid;
+    gap: 10px;
+  }
+  .act-list li {
+    font-family: var(--sans);
+    font-size: 13.8px;
+    color: var(--ink-soft);
+    line-height: 1.78;
+    padding-left: 12px;
+    border-left: 2px solid rgba(236, 198, 120, .38);
+  }
+  .act-list li b { color: var(--gold); font-weight: 600; }
+
+  .santa-box {
+    margin-top: 12px;
+    padding: 13px 14px;
+    border: 1px solid rgba(236, 198, 120, .42);
+    border-radius: 6px;
+    background: rgba(184, 41, 46, .14);
+    font-family: var(--sans);
+    font-size: 13.5px;
+    color: #fae8c8;
+    line-height: 1.78;
+  }
+  .santa-box b { color: var(--gold); }
+
+  .stall-cta {
+    margin-top: 12px;
+    padding: 14px 14px 12px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: rgba(16, 26, 44, .78);
+    text-align: center;
+  }
+  .stall-pills {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+  .stall-cta .sub {
+    font-family: var(--sans);
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  /* ===== 复古羊皮纸《圣诞点灯名册》 ===== */
+  .scroll {
+    position: relative;
+    padding: 28px 18px 20px;
+    border-radius: 4px;
+    color: #3a2312;
+    background:
+      radial-gradient(ellipse at 25% 15%, rgba(255, 250, 232, .5), transparent 55%),
+      radial-gradient(ellipse at 85% 85%, rgba(120, 72, 24, .26), transparent 50%),
+      radial-gradient(ellipse at 10% 90%, rgba(120, 72, 24, .18), transparent 45%),
+      linear-gradient(170deg, #f2e1ba, #dfbf84 72%, #d1aa67);
+    box-shadow: inset 0 0 42px rgba(90, 50, 12, .48), 0 12px 32px rgba(0, 0, 0, .5);
+  }
+  .scroll::before {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border: 1px solid rgba(90, 50, 12, .35);
+    pointer-events: none;
+  }
+  .seal {
+    position: absolute;
+    right: 16px; top: 16px;
+    width: 56px; height: 56px;
+    border: 2.5px solid rgba(158, 28, 30, .78);
+    border-radius: 50%;
+    color: rgba(158, 28, 30, .82);
+    font-size: 11px;
+    font-weight: 900;
+    line-height: 1.3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    transform: rotate(-14deg);
+  }
+  .r-kicker { text-align: center; font-size: 11.5px; letter-spacing: .28em; color: #6b4524; }
+  .r-title { text-align: center; color: #8a1818; font-size: 25px; font-weight: 900; letter-spacing: .32em; margin: 2px 0 4px; }
+  .r-sub { text-align: center; font-family: var(--sans); font-size: 12.5px; color: #5b3b1d; margin-bottom: 12px; }
+  .r-find {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid rgba(90, 50, 12, .42);
+    border-radius: 3px;
+    background: rgba(255, 249, 232, .62);
+    color: #3a2312;
+    font-family: inherit;
+    font-size: 14.5px;
+  }
+  .r-find::placeholder { color: #8c6a45; }
+  .r-list {
+    margin-top: 10px;
+    max-height: 360px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    border-top: 2px solid rgba(90, 50, 12, .45);
+  }
+  .r-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 2px;
+    border-bottom: 1px dashed rgba(90, 50, 12, .34);
+    font-size: 14.5px;
+  }
+  .r-row .n { flex: none; width: 70px; font-weight: 700; color: #7a1c16; font-variant-numeric: tabular-nums; }
+  .r-row .c { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .r-row .old-dot {
+    font-family: var(--sans);
+    font-size: 10.5px;
+    padding: 1px 5px;
+    border-radius: 3px;
+    background: rgba(138, 24, 24, .14);
+    color: #8a1818;
+    margin-left: 5px;
+  }
+  .r-row .t { flex: none; font-family: var(--sans); font-size: 11.5px; color: #7a5a38; }
+  .r-row button {
+    flex: none;
+    padding: 2px 10px;
+    border: 1.5px solid #8a1818;
+    border-radius: 3px;
+    background: transparent;
+    color: #8a1818;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .r-row.me { background: rgba(158, 28, 30, .12); }
+  .r-row .me-tag {
+    flex: none;
+    padding: 2px 9px;
+    color: #fff3d0;
+    background: #8a1818;
+    border-radius: 3px;
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .r-foot { text-align: center; font-family: var(--sans); font-size: 12px; color: #5b3b1d; margin-top: 12px; }
+
+  /* ===== 尾声：坐标与小助手 ===== */
+  .coord { text-align: center; padding-top: 24px; padding-bottom: 12px; }
+  .coord .date {
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: .08em;
+    color: #fff4d6;
+    text-shadow: 0 0 14px rgba(236, 198, 120, .35);
+    margin-bottom: 4px;
+  }
+  .coord .peak-sub { color: var(--gold); font-size: 14.5px; letter-spacing: .1em; margin-bottom: 14px; }
+  .coord .addr { font-size: 15px; color: var(--ink-soft); line-height: 1.9; }
+  .coord .addr-small { font-family: var(--sans); font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+  .helper { text-align: center; padding-top: 12px; }
+  .helper p { font-family: var(--sans); font-size: 13px; color: var(--muted); line-height: 1.75; }
+  .helper img {
+    width: 168px;
+    margin: 12px auto 0;
+    border-radius: 6px;
+    border: 2px solid rgba(236, 198, 120, .4);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .4);
+  }
+  footer {
+    text-align: center;
+    color: var(--gold-soft);
+    letter-spacing: .32em;
+    font-size: 12.5px;
+    padding: 28px 0 calc(36px + env(safe-area-inset-bottom));
+    opacity: .88;
+  }
+
+  /* ===== 弹窗 ===== */
+  .modal-mask {
+    position: fixed; inset: 0;
+    background: rgba(6, 10, 20, .78);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 40;
+  }
+  .modal-box {
+    width: 100%;
+    max-width: 480px;
+    max-height: 88vh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .modal-close {
+    background: none; border: 1px solid var(--line);
+    color: var(--gold); border-radius: 4px;
+    padding: 2px 10px; font-family: var(--sans); font-size: 13px;
+  }
+  .form-grid { display: grid; gap: 11px; margin-top: 12px; }
+  .form-grid label {
+    display: block;
+    font-family: var(--sans);
+    font-size: 12.5px;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+  textarea.field { min-height: 76px; resize: vertical; line-height: 1.65; }
+
+  .toast {
+    position: fixed; left: 50%; bottom: 38px; transform: translateX(-50%);
+    background: rgba(11, 18, 32, .94);
+    border: 1px solid var(--gold);
+    color: #fff6df;
+    padding: 9px 18px;
+    border-radius: 6px;
+    font-family: var(--sans);
+    font-size: 13.5px;
+    z-index: 50;
+    white-space: nowrap;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .5);
+  }
+</style>
+</head>
+<body>
+  <div id="demo-bar" class="demo-bar" hidden>当前为本地预览模式（页面数据为演示状态）</div>
+  <img class="share-thumb" src="./assets/share.jpg" alt="">
+
+  <!-- 首屏电影级主视觉 -->
+  <div class="hero">
+    <img src="./assets/poster.jpg" alt="奇奇妙妙屋 · 2026 圣诞月 · 点亮圣诞树">
+  </div>
+
+  <!-- 亮灯倒计时 + 三格一眼看懂十二月 -->
+  <section class="prelude">
+    <p class="prelude-kicker" id="count-note">距 12.25 晚七点亮灯还有</p>
+    <div class="count" id="count-box">
+      <div><b id="d">--</b><span>天</span></div>
+      <div><b id="h">--</b><span>时</span></div>
+      <div><b id="m">--</b><span>分</span></div>
+      <div><b id="s">--</b><span>秒</span></div>
+    </div>
+
+    <div class="roadmap">
+      <div class="rm-item">
+        <span class="rm-tag">整月随时来</span>
+        <b>挂树 · 寄信</b>
+        <span>挂装饰 · 喝热红酒</span>
+      </div>
+      <div class="rm-item">
+        <span class="rm-tag">12.19—20</span>
+        <b>圣诞小市集</b>
+        <span>二楼走廊 · 限五摊</span>
+      </div>
+      <div class="rm-item hot">
+        <span class="rm-tag">12.25 晚—27</span>
+        <b>亮灯 · 发盲盒</b>
+        <span>圣诞老人亲自发礼</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 亮灯夜预约登记 / 电子圣诞证 -->
+  <section id="me-sec" style="padding-top:6px">
+    <div id="reg" class="card">
+      <div id="old-welcome" class="old-banner" hidden>
+        <p id="old-welcome-txt"></p>
+        <button id="old-join-btn" class="btn warm-gold">带上万圣节老编号，预约亮灯夜</button>
+      </div>
+
+      <h2>预约 12.25 亮灯夜</h2>
+      <p class="note" style="margin-top:0" id="keepers-note">免费领一张带编号的电子圣诞证，约朋友一起来还能解锁热红酒碰杯</p>
+      <div class="reg-row">
+        <input id="codename" class="field" maxlength="12" placeholder="留下你的昵称或代号">
+        <button id="reg-btn" class="btn">领证</button>
+      </div>
+      <p class="link-line">
+        参加过万圣节《赏金猎人》？<button type="button" id="open-old-modal" class="link-btn">从老名册找回编号</button>
+      </p>
+    </div>
+
+    <div id="badge-wrap" hidden>
+      <div class="badge">
+        <div id="b-old-stamp" class="old-stamp" hidden>万圣节<br>老朋友</div>
+        <p class="t">奇奇妙妙屋 · 2026 圣诞证</p>
+        <p class="no" id="b-no">No. 0001</p>
+        <p class="cn" id="b-cn"></p>
+        <p class="old-line" id="b-old-line" hidden></p>
+        <p class="sub">12.25 晚七点 · 门外大树亮灯与圣诞老人见面凭证</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 邀朋友一起点亮（领证后自动展开） -->
+  <section id="invite-sec" hidden style="padding-top:2px">
+    <div class="card">
+      <h2>邀朋友一起来亮灯</h2>
+      <div class="tier" id="tier1">
+        <div class="tier-head">
+          <b>邀请 1 位朋友领证</b>
+          <span class="pill" id="tier1-pill">0 / 1</span>
+        </div>
+        <p>到店享「无酒精圣诞热红酒或圣诞酸奶 第二杯半价」，或免费为屋檐信封升级火漆封口与圣诞挂件。</p>
+      </div>
+      <div class="tier" id="tier2">
+        <div class="tier-head">
+          <b>邀请 2 位朋友领证</b>
+          <span class="pill" id="tier2-pill">0 / 2</span>
+        </div>
+        <p>解锁 12.25 亮灯夜碰杯资格：当晚前 30 位到场核销的朋友免费领 100ml 暖手热红酒。<span id="mulled-left" style="color:var(--gold)"></span></p>
+      </div>
+      <p class="note" style="text-align:left">右上角「···」直接发给朋友（链接已含你的编号），或复制下面专属链接：</p>
+      <div class="copy-row">
+        <input id="inv-link" class="field" readonly>
+        <button id="inv-copy" class="btn ghost">复制</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 极短刊首语 -->
+  <section class="story">
+    <p class="story-kicker">· 奇 奇 妙 妙 屋 十 二 月 ·</p>
+    <p>万圣节跑出去的四十二只小怪物都安安全全回屋了。进了十二月，仙林天冷下来，Kiki 在门外立起了一棵 2.4 米的大圣诞树，黑芝麻凯蒂猫也乖乖戴上小红帽，当起了屋檐下的圣诞小邮差。</p>
+    <p>整个十二月不用记复杂规则：平时随时来挂装饰、写封给明年的信；圣诞前周末逛一场热乎的小市集；圣诞周末一起把大树点亮，找圣诞老人领一份神秘盲盒。</p>
+  </section>
+
+  <!-- 分层清楚的三幕内容：1 整月日常 / 2 圣诞前市集 / 3 圣诞压轴发盲盒 -->
+  <section class="acts">
+    <!-- 第一幕：整月日常 -->
+    <article class="act">
+      <div class="act-label">
+        <span class="act-badge">整月日常</span>
+        <span class="act-when">12.05 — 12.27 · 随时到店都能玩</span>
+      </div>
+      <div class="act-frame">
+        <img src="./assets/scene-eaves.jpg" alt="给圣诞树挂装饰、屋檐时间胶囊与冬日热红酒" loading="lazy">
+        <h3 class="act-title">门外挂树，屋檐寄信</h3>
+      </div>
+      <div class="act-body">
+        <ul class="act-list">
+          <li><b>给 2.4 米大树挂一件装饰：</b>门外大树本周末立起，欢迎随手往树上挂一件小挂件；屋里同步上线<b>无酒精圣诞热红酒</b>与<b>圣诞主题酸奶</b>（随碗附带上一位客人留下的手写祝福卡，也可以写一张留给下一位）。</li>
+          <li><b>屋檐时间胶囊邮局：</b>店里备好信封和信纸，写一封给明年自己或身边人的信，封口夹在室内屋檐绳上，全程保密，等明年十二月再回来拆。</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- 第二幕：圣诞前周末节点 -->
+    <article class="act">
+      <div class="act-label">
+        <span class="act-badge">特别周末 ①</span>
+        <span class="act-when">12.19 — 12.20 · 周六日 14:30 — 17:30</span>
+      </div>
+      <div class="act-frame">
+        <img src="./assets/scene-market.jpg" alt="二楼紫藤走廊下的圣诞微型市集" loading="lazy">
+        <h3 class="act-title">圣诞微型市集</h3>
+      </div>
+      <div class="act-body">
+        <ul class="act-list">
+          <li><b>圣诞前最后的黄金周末：</b>二楼紫藤走廊与室内连开两个下午，提前把圣诞气氛热起来，也正好顺手挑件喜欢的手作礼物。</li>
+          <li><b>每天限 5 个小摊：</b>室外紧挨大树 2 摊（店里提供无酒精热红酒无限续杯暖手），室内沿墙 3 摊；欢迎手作、插画、闲置交换、占卜等，婉拒外带自制食品。</li>
+        </ul>
+        <div class="stall-cta">
+          <div class="stall-pills">
+            <span class="pill" id="sat-pill">12.19 周六 · 已定 0 / 5 摊</span>
+            <span class="pill" id="sun-pill">12.20 周日 · 已定 0 / 5 摊</span>
+          </div>
+          <p class="sub">审核通过后经小助手收 50 元防鸽押金，当天按时来摆摊原路全退或抵消费。</p>
+          <button type="button" id="open-stall-modal" class="btn ghost" style="margin-top:10px">报名圣诞微型市集摊位</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- 第三幕：圣诞压轴大周末 -->
+    <article class="act">
+      <div class="act-label">
+        <span class="act-badge peak">圣诞压轴 ②</span>
+        <span class="act-when">12.25 晚亮灯 · 12.25 — 12.27</span>
+      </div>
+      <div class="act-frame">
+        <img src="./assets/scene-santa.jpg" alt="亮灯夜与圣诞老人亲自发盲盒礼物" loading="lazy">
+        <h3 class="act-title">点亮大树 & 圣诞老人发盲盒</h3>
+      </div>
+      <div class="act-body">
+        <ul class="act-list">
+          <li><b>12.25 周五 19:00 亮灯仪式：</b>全场一起倒数点亮门外 2.4 米大圣诞树，端着无酒精热红酒暖手碰杯。</li>
+          <li><b>圣诞老人背着几十份盲盒亲自营业：</b>12.25 周五晚 <b>19:00—21:00</b>，以及 12.26—27 周六日下午 <b>14:30—17:30</b>，认准头上顶着「奇奇妙妙屋」的圣诞老人。</li>
+        </ul>
+        <div class="santa-box">
+          <b>怎么找圣诞老人领礼物？（小孩、学生、大人都行）</b><br>
+          ① <b>任意点单</b>（哪怕只点一杯热红酒或一碗酸奶），直接找圣诞老人领一份神秘盲盒；<br>
+          ② <b>自带一件干净体面的小礼物</b>放进圣诞老人的袋子里，免费跟圣诞老人盲抽交换一份。<br>
+          每人限领一份，几十份盲盒里悄悄藏了几张店内惊喜免单券，发完即止，欢迎和圣诞老人合个影。
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- 复古羊皮纸《圣诞点灯名册》 -->
+  <section id="roster-sec" hidden>
+    <div class="scroll">
+      <div class="seal">点亮<br>圣诞树</div>
+      <p class="r-kicker">奇奇妙妙屋 · 2026 圣诞月</p>
+      <h2 class="r-title">圣诞点灯名册</h2>
+      <p class="r-sub" id="r-sub"></p>
+      <input id="r-find" class="r-find" placeholder="输入编号或昵称，找到你的名字">
+      <div class="r-list" id="r-list"></div>
+      <p class="r-foot">换了手机或浏览器？找到你的名字，点「是我」就能找回圣诞证。</p>
+    </div>
+  </section>
+
+  <!-- 坐标与小助手 -->
+  <section class="coord">
+    <p class="date">12.25　19:00</p>
+    <p class="peak-sub">门外大树亮灯 · 圣诞老人到店发盲盒</p>
+    <p class="addr">南大东边最大的商场，背后的小巷二楼的拐角，<br>门口有一座红色天桥，旁边栏杆长满了紫藤花。</p>
+    <p class="addr-small">南京仙林万达茂 · 国际街 2F · 奇奇妙妙屋</p>
+    <button id="reveal-btn" class="btn ghost" style="width:auto;display:inline-block;padding:7px 20px;margin-top:12px">打开地图导航</button>
+    <p id="reveal" style="margin-top:10px;font-family:var(--sans);font-size:13.5px" hidden>
+      <a href="https://uri.amap.com/search?keyword=%E4%BB%99%E6%9E%97%E4%B8%87%E8%BE%BE%E8%8C%82%E5%9B%BD%E9%99%85%E8%A1%97&city=%E5%8D%97%E4%BA%AC&view=map">在高德地图里打开 · 仙林万达茂国际街 2F →</a>
+    </p>
+  </section>
+
+  <section class="helper" id="helper">
+    <p>加奇奇妙妙屋小助手微信，<br>进圣诞群、确认 12.19–20 市集摊位，也能顺便打听冬至小彩蛋与手作寄卖。</p>
+    <img src="./assets/helper-qr.jpg" alt="奇奇妙妙屋小助手" onerror="document.getElementById('helper').hidden = true">
+  </section>
+
+  <footer>奇奇妙妙屋 · 冬天很冷，屋里很暖</footer>
+
+  <!-- 弹窗 1：圣诞市集摊位报名 -->
+  <div id="stall-modal" class="modal-mask" hidden>
+    <div class="modal-box card">
+      <div class="modal-head">
+        <h2 style="margin:0;text-align:left;letter-spacing:.14em;font-size:17px">圣诞市集摊位报名</h2>
+        <button type="button" id="close-stall-modal" class="modal-close">关闭</button>
+      </div>
+      <p class="note" style="text-align:left;margin-top:0">
+        12.19 / 12.20 下午 14:30—17:30，每天限 5 摊（婉拒外带自制食品）。审核通过后经小助手收 50 元防鸽押金，当天按时到场全额退还或抵消费。
+      </p>
+      <form id="stall-form" class="form-grid">
+        <div>
+          <label for="s-nick">摊主昵称 / 摊位名</label>
+          <input id="s-nick" class="field" maxlength="20" required placeholder="比如：小橘的手作铺">
+        </div>
+        <div>
+          <label for="s-wx">微信号（方便小助手联系审核）</label>
+          <input id="s-wx" class="field" maxlength="40" required placeholder="填写可搜到的微信号">
+        </div>
+        <div>
+          <label for="s-day">意向日期</label>
+          <select id="s-day" class="field">
+            <option value="12.19周六">12 月 19 日（周六 14:30—17:30）</option>
+            <option value="12.20周日">12 月 20 日（周日 14:30—17:30）</option>
+            <option value="两天都可">两天都可以，听店里排</option>
+          </select>
+        </div>
+        <div>
+          <label for="s-cat">摊位品类</label>
+          <input id="s-cat" class="field" maxlength="30" required placeholder="手作 / 插画明信片 / 闲置交换 / 圣诞小物等">
+        </div>
+        <div>
+          <label for="s-intro">简单介绍想带什么来玩</label>
+          <textarea id="s-intro" class="field" maxlength="200" required placeholder="一两句话说说你打算摆什么，或者有什么好玩的小互动"></textarea>
+        </div>
+        <button id="stall-btn" type="submit" class="btn">提交摊位报名</button>
+      </form>
+      <p class="note" id="stall-msg" hidden></p>
+    </div>
+  </div>
+
+  <!-- 弹窗 2：万圣节老名册认领 -->
+  <div id="old-modal" class="modal-mask" hidden>
+    <div class="modal-box scroll">
+      <p class="r-kicker">万圣节老名册</p>
+      <h2 class="r-title" style="font-size:20px;letter-spacing:.18em">找回万圣节编号</h2>
+      <p class="r-sub">找到你的万圣节猎人编号，点「是我」就能带上老朋友印记参加圣诞</p>
+      <input id="old-find" class="r-find" placeholder="输入万圣节编号或代号">
+      <div class="r-list" id="old-list"></div>
+      <button type="button" id="close-old-modal" class="btn ghost" style="margin-top:14px;color:#5b3b1d;border-color:rgba(90,50,12,.45);background:rgba(255,249,232,.4)">关 闭</button>
+    </div>
+  </div>
+
+<script>
+(function () {
+  var LIGHT_TIME = new Date('2026-12-25T19:00:00+08:00').getTime();
+  var MULLED_LIMIT = 30;
+  var qs = new URLSearchParams(location.search);
+  var isDemo = qs.get('demo') === '1' || location.protocol === 'file:';
+
+  var LS = window.localStorage;
+  function load(k, d) { try { var v = JSON.parse(LS.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
+  function save(k, v) { try { LS.setItem(k, JSON.stringify(v)); } catch (e) {} }
+
+  var oldHuntId = load('hunt_id', null);
+  var myId = load('xmas_id', null);
+  if (!myId) {
+    myId = oldHuntId || ((window.crypto && crypto.randomUUID)
+      ? crypto.randomUUID().replace(/-/g, '')
+      : (Date.now().toString(36) + Math.random().toString(36).slice(2, 12)));
+    save('xmas_id', myId);
+  }
+  var from = qs.getAll('from').filter(function (v) { return /^[0-9a-z]{16,40}$/.test(v); })[0];
+  if (from && from !== myId && !load('xmas_from', null)) save('xmas_from', from);
+
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { var e = document.createElement('i'); e.textContent = s == null ? '' : String(s); return e.innerHTML; }
+  function pad4(n) { return 'No.' + String(n).padStart(4, '0'); }
+  function toast(t) {
+    var el = document.createElement('div');
+    el.className = 'toast';
+    el.textContent = t;
+    document.body.appendChild(el);
+    setTimeout(function () { el.remove(); }, 2400);
+  }
+
+  // ---------- 本地预览 mock ----------
+  var mockState = {
+    keepers: 26,
+    me: null,
+    invites: 1,
+    old_hunter: { no: 37, codename: '南大夜猫' },
+    mulled_claimed: 4,
+    stall_counts: { sat: 2, sun: 1, total_applied: 5 }
+  };
+  var mockRoster = [
+    { no: 1, cn: '魔女Kiki', old_no: 1, t: '12.02' },
+    { no: 2, cn: '黑芝麻凯蒂', old_no: 42, t: '12.02' },
+    { no: 3, cn: '仙林不眠夜', old_no: 18, t: '12.03' },
+    { no: 4, cn: '热红酒加肉桂', old_no: null, t: '12.03' }
+  ];
+  var mockOldHunters = [
+    { no: 1, cn: '魔女Kiki', t: '10.27' },
+    { no: 18, cn: '仙林不眠夜', t: '10.27' },
+    { no: 37, cn: '南大夜猫', t: '10.28' },
+    { no: 64, cn: '喝酸奶不睡觉', t: '10.29' }
+  ];
+
+  function api(body) {
+    if (isDemo) {
+      return new Promise(function (resolve) {
+        setTimeout(function () {
+          if (body.action === 'state') resolve(JSON.parse(JSON.stringify(mockState)));
+          else if (body.action === 'roster') resolve({ roster: mockRoster.slice() });
+          else if (body.action === 'old_hunters') resolve({ hunters: mockOldHunters.slice() });
+          else if (body.action === 'register') {
+            var oldH = mockOldHunters.filter(function (x) { return x.no === body.old_hunt_no; })[0];
+            mockState.keepers += 1;
+            mockState.me = {
+              no: mockState.keepers,
+              codename: body.codename || (oldH && oldH.cn) || '旅人',
+              old_hunt_no: oldH ? oldH.no : null,
+              old_hunt_codename: oldH ? oldH.cn : null,
+              mulled_claimed: false
+            };
+            mockRoster.push({ no: mockState.me.no, cn: mockState.me.codename, old_no: mockState.me.old_hunt_no, t: '12.05' });
+            resolve(mockState.me);
+          } else if (body.action === 'apply_stall') {
+            resolve({ id: 99, day_slot: body.day_slot, status: 'pending' });
+          } else if (body.action === 'recover') {
+            resolve({ id: myId });
+          } else resolve({ ok: true });
+        }, 120);
+      });
+    }
+    return fetch('/api/xmas', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    }).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    });
+  }
+
+  // ---------- 倒计时 ----------
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function tick() {
+    var diff = Math.floor((LIGHT_TIME - Date.now()) / 1000);
+    if (diff <= 0) {
+      $('count-box').hidden = true;
+      $('count-note').textContent = '12.25 亮灯夜已开启 · 门外大树已点亮';
+      return;
+    }
+    $('d').textContent = Math.floor(diff / 86400);
+    $('h').textContent = pad2(Math.floor(diff % 86400 / 3600));
+    $('m').textContent = pad2(Math.floor(diff % 3600 / 60));
+    $('s').textContent = pad2(diff % 60);
+    setTimeout(tick, 1000);
+  }
+
+  // ---------- 主渲染 ----------
+  var state = null, roster = [], oldHunters = [];
+
+  function render() {
+    if (isDemo) $('demo-bar').hidden = false;
+    if (!state) return;
+
+    var keepers = Number(state.keepers || 0);
+    var sc = state.stall_counts || { sat: 0, sun: 0 };
+    $('sat-pill').textContent = '12.19 周六 · 已定 ' + sc.sat + ' / 5 摊';
+    $('sun-pill').textContent = '12.20 周日 · 已定 ' + sc.sun + ' / 5 摊';
+
+    var me = state.me;
+    var oldH = state.old_hunter;
+    $('reg').hidden = !!me;
+    $('badge-wrap').hidden = !me;
+    $('invite-sec').hidden = !me;
+    $('old-welcome').hidden = !(!me && oldH);
+
+    if (!me && oldH) {
+      $('old-welcome-txt').textContent =
+        '欢迎回来，万圣节的第 ' + pad4(oldH.no) + ' 号老朋友「' + oldH.codename + '」。12 月 25 日晚七点，一起来点亮门外的大圣诞树吧。';
+    }
+    $('keepers-note').textContent = keepers
+      ? ('已有 ' + keepers + ' 位朋友预约亮灯夜，免费领一张带编号的电子圣诞证')
+      : '免费领一张带编号的电子圣诞证，约朋友一起来还能解锁热红酒碰杯';
+
+    if (me) {
+      $('b-no').textContent = 'No. ' + String(me.no).padStart(4, '0');
+      $('b-cn').textContent = me.codename;
+      var isReturn = !!me.old_hunt_no;
+      $('b-old-stamp').hidden = !isReturn;
+      $('b-old-line').hidden = !isReturn;
+      if (isReturn) {
+        $('b-old-line').textContent = '万圣节老朋友 · 原编号 ' + pad4(me.old_hunt_no);
+      }
+
+      var inv = Number(state.invites || 0);
+      $('tier1').classList.toggle('done', inv >= 1);
+      $('tier2').classList.toggle('done', inv >= 2);
+      $('tier1-pill').textContent = inv >= 1 ? '已解锁' : (inv + ' / 1');
+      $('tier2-pill').textContent = inv >= 2 ? (me.mulled_claimed ? '已核销' : '已解锁') : (inv + ' / 2');
+      var left = Math.max(0, MULLED_LIMIT - Number(state.mulled_claimed || 0));
+      $('mulled-left').textContent = '（剩余碰杯名额 ' + left + ' / ' + MULLED_LIMIT + '）';
+
+      var link = (location.origin === 'null' ? 'https://matchstick-ai.xyz' : location.origin) + '/xmas/?from=' + myId;
+      $('inv-link').value = link;
+      if (!isDemo && qs.get('from') !== myId) {
+        qs.set('from', myId);
+        history.replaceState(null, '', location.pathname + '?' + qs.toString());
+      }
+    }
+    renderRoster();
+  }
+
+  function refresh() {
+    return api({ action: 'state', id: myId, old_hunt_id: oldHuntId })
+      .then(function (s) { state = s; render(); })
+      .catch(function () { render(); });
+  }
+
+  // ---------- 登记 ----------
+  function doRegister(codename, oldNo, btn) {
+    if (btn) btn.disabled = true;
+    return api({
+      action: 'register',
+      id: myId,
+      codename: codename,
+      from: load('xmas_from', null),
+      old_hunt_no: oldNo || null
+    })
+      .then(refresh)
+      .then(loadRoster)
+      .then(function () {
+        toast(oldNo ? '欢迎回来，圣诞证已领好' : '预约成功，圣诞证已领好');
+        $('badge-wrap').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      })
+      .catch(function () { toast('登记处暂时联系不上，稍后再试'); })
+      .then(function () { if (btn) btn.disabled = false; });
+  }
+
+  $('reg-btn').onclick = function () {
+    var cn = $('codename').value.trim();
+    if (!cn) { toast('先写一个昵称或代号'); return; }
+    doRegister(cn, null, this);
+  };
+  $('old-join-btn').onclick = function () {
+    if (!state || !state.old_hunter) return;
+    doRegister(state.old_hunter.codename, state.old_hunter.no, this);
+  };
+
+  // ---------- 摊位报名弹窗 ----------
+  $('open-stall-modal').onclick = function () { $('stall-modal').hidden = false; };
+  $('close-stall-modal').onclick = function () { $('stall-modal').hidden = true; };
+  $('stall-modal').onclick = function (e) { if (e.target === this) this.hidden = true; };
+
+  $('stall-form').onsubmit = function (e) {
+    e.preventDefault();
+    var btn = $('stall-btn');
+    btn.disabled = true;
+    api({
+      action: 'apply_stall',
+      id: myId,
+      nickname: $('s-nick').value.trim(),
+      wechat: $('s-wx').value.trim(),
+      day_slot: $('s-day').value,
+      category: $('s-cat').value.trim(),
+      intro: $('s-intro').value.trim()
+    })
+      .then(function () {
+        $('stall-form').reset();
+        $('stall-msg').hidden = false;
+        $('stall-msg').style.color = 'var(--gold)';
+        $('stall-msg').textContent = '报名已收到！请顺手加页面底部的「奇奇妙妙屋小助手」微信，审核通过后交 50 元占位押金即锁位。';
+        toast('摊位报名已提交');
+      })
+      .catch(function () { toast('提交失败，请检查填写或稍后再试'); })
+      .then(function () { btn.disabled = false; });
+  };
+
+  // ---------- 万圣节老名册弹窗 ----------
+  function renderOldList() {
+    var q = $('old-find').value.trim().replace(/^no\.?\s*/i, '');
+    var qn = /^\d+$/.test(q) ? parseInt(q, 10) : null;
+    $('old-list').innerHTML = oldHunters.filter(function (h) {
+      return !q || (qn !== null && h.no === qn) || h.cn.indexOf(q) >= 0;
+    }).map(function (h) {
+      return '<div class="r-row"><span class="n">' + pad4(h.no) + '</span><span class="c">' + esc(h.cn) +
+        '</span><span class="t">' + esc(h.t) + '</span><button data-old-no="' + h.no + '">是我</button></div>';
+    }).join('') || '<div class="r-row"><span class="c">名册里没有找到这个名字</span></div>';
+  }
+  $('open-old-modal').onclick = function () {
+    $('old-modal').hidden = false;
+    if (!oldHunters.length) {
+      $('old-list').innerHTML = '<div class="r-row"><span class="c">正在翻找万圣节名册…</span></div>';
+      api({ action: 'old_hunters' }).then(function (r) {
+        oldHunters = r.hunters || [];
+        renderOldList();
+      }).catch(function () {
+        $('old-list').innerHTML = '<div class="r-row"><span class="c">名册暂时打不开，可以直接在外面登记</span></div>';
+      });
+    } else renderOldList();
+  };
+  $('close-old-modal').onclick = function () { $('old-modal').hidden = true; };
+  $('old-modal').onclick = function (e) { if (e.target === this) this.hidden = true; };
+  $('old-find').oninput = renderOldList;
+  $('old-list').onclick = function (e) {
+    var b = e.target.closest('button[data-old-no]'); if (!b) return;
+    var no = +b.dataset.oldNo;
+    var h = oldHunters.filter(function (x) { return x.no === no; })[0];
+    if (!h || !confirm('确认你是万圣节 ' + pad4(no) + '「' + h.cn + '」吗？')) return;
+    $('old-modal').hidden = true;
+    doRegister(h.cn, h.no, b);
+  };
+
+  // ---------- 圣诞点灯名册 ----------
+  function loadRoster() {
+    return api({ action: 'roster' }).then(function (r) {
+      roster = r.roster || [];
+      renderRoster();
+    }).catch(function () {});
+  }
+  function renderRoster() {
+    if (!roster.length) return;
+    $('roster-sec').hidden = false;
+    $('r-sub').textContent = '已预约 ' + roster.length + ' 位朋友 · 12.25 晚七点亮灯';
+    var meNo = state && state.me ? state.me.no : null;
+    var q = $('r-find').value.trim().replace(/^no\.?\s*/i, '');
+    var qn = /^\d+$/.test(q) ? parseInt(q, 10) : null;
+    $('r-list').innerHTML = roster.filter(function (h) {
+      return !q || (qn !== null && h.no === qn) || h.cn.indexOf(q) >= 0;
+    }).map(function (h) {
+      return '<div class="r-row' + (h.no === meNo ? ' me' : '') + '"><span class="n">' + pad4(h.no) + '</span>' +
+        '<span class="c">' + esc(h.cn) + (h.old_no ? '<span class="old-dot">老朋友</span>' : '') + '</span>' +
+        '<span class="t">' + esc(h.t) + '</span>' +
+        (h.no === meNo ? '<span class="me-tag">本人</span>' : '<button data-no="' + h.no + '">是我</button>') + '</div>';
+    }).join('') || '<div class="r-row"><span class="c">名册里没有这个名字</span></div>';
+  }
+  $('r-find').oninput = renderRoster;
+  $('r-list').onclick = function (e) {
+    var b = e.target.closest('button[data-no]'); if (!b) return;
+    var no = +b.dataset.no;
+    var h = roster.filter(function (x) { return x.no === no; })[0];
+    if (!h || !confirm('确认你就是 ' + pad4(no) + '「' + h.cn + '」吗？')) return;
+    b.disabled = true;
+    api({ action: 'recover', no: no, codename: h.cn })
+      .then(function (r) {
+        myId = r.id;
+        save('xmas_id', myId);
+        return refresh();
+      })
+      .then(function () {
+        toast('欢迎回来，' + h.cn);
+        $('badge-wrap').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      })
+      .catch(function () { b.disabled = false; toast('名册暂时联系不上，稍后再试'); });
+  };
+
+  // ---------- 复制链接与地图 ----------
+  $('inv-copy').onclick = function () {
+    var el = $('inv-link'), ok = false;
+    el.select(); el.setSelectionRange(0, 999);
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    if (navigator.clipboard) navigator.clipboard.writeText(el.value).then(function () { toast('邀请链接已复制'); }, function () { if (!ok) toast('长按链接手动复制'); });
+    else toast(ok ? '邀请链接已复制' : '长按链接手动复制');
+  };
+  $('reveal-btn').onclick = function () { this.hidden = true; $('reveal').hidden = false; };
+
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) refresh(); });
+  tick();
+  refresh();
+  loadRoster();
+})();
+</script>
+</body>
+</html>

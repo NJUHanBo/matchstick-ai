@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>店员后台 · 点亮圣诞树</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "PingFang SC", sans-serif;
+    background: #f6f0e2;
+    color: #2c241d;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 18px 14px 48px;
+    line-height: 1.6;
+  }
+  [hidden] { display: none !important; }
+  h1 { font-size: 20px; color: #1e4b38; text-align: center; margin: 4px 0 16px; letter-spacing: .12em; }
+  h2 { font-size: 15.5px; color: #1e4b38; margin-bottom: 10px; }
+  input, button { font: inherit; }
+  .card {
+    background: #fffdf8;
+    border: 1px solid #dfd4be;
+    border-radius: 10px;
+    padding: 16px 14px;
+    margin-bottom: 14px;
+    box-shadow: 0 2px 10px rgba(72, 56, 36, .05);
+  }
+  .login { display: flex; gap: 8px; }
+  .login input { flex: 1; padding: 10px 12px; border-radius: 7px; border: 1px solid #d5c8af; background: #fffcf5; color: #2c241d; font-size: 15px; }
+  .btn {
+    padding: 9px 14px;
+    border-radius: 7px;
+    border: 0;
+    background: #a8322a;
+    color: #fffdf8;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn.sub { background: #ebe3d3; color: #2c241d; }
+  .btn.ok { background: #1e4b38; color: #fffdf8; }
+  .btn.sm { padding: 5px 10px; font-size: 12.5px; }
+  .bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; font-size: 13.5px; color: #6c6053; }
+  .ember-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .ember-item label { display: block; font-size: 12.5px; color: #6c6053; margin-bottom: 4px; }
+  .ember-item input {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 7px;
+    border: 1px solid #d5c8af;
+    background: #fffcf5;
+    color: #2c241d;
+    font-size: 16px;
+  }
+  .row {
+    border-top: 1px solid #ebe3d3;
+    padding: 10px 0;
+    font-size: 13.5px;
+  }
+  .row:first-of-type { border-top: 0; padding-top: 4px; }
+  .row-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .tag {
+    display: inline-block;
+    font-size: 11.5px;
+    padding: 1px 7px;
+    border-radius: 4px;
+    background: #ebe3d3;
+    color: #5c5043;
+  }
+  .tag.approved { background: #1e4b38; color: #fff; }
+  .tag.rejected { background: #f2dedd; color: #8c2c26; }
+  .tag.paid { background: #c4882e; color: #fff; }
+  .actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+  .err { color: #a8322a; text-align: center; margin-top: 10px; font-size: 13.5px; }
+  .tip { font-size: 12.5px; color: #766a5d; margin-bottom: 10px; }
+</style>
+</head>
+<body>
+  <h1>点亮圣诞树 · 店员后台</h1>
+
+  <div id="login-box" class="card">
+    <div class="login">
+      <input id="pwd" type="password" placeholder="输入店员密码">
+      <button id="login" class="btn">进入</button>
+    </div>
+    <p class="err" id="err"></p>
+  </div>
+
+  <div id="panel" hidden>
+    <div class="bar">
+      <span id="stat">加载中…</span>
+      <button id="reload" class="btn sub sm">刷新</button>
+    </div>
+
+    <div class="card">
+      <h2>一、圣诞市集摊位报名（12.19—20，每天限 5 摊）</h2>
+      <p class="tip" id="stall-summary">通过后经小助手收 50 元防鸽押金，收到后点「标记已交押金」。</p>
+      <div id="stalls-list"></div>
+    </div>
+
+    <div class="card">
+      <h2>二、邀请达标与 12.25 碰杯热红酒核销</h2>
+      <p class="tip" id="mulled-summary">邀请 ≥ 1 人享第二杯半价或火漆升级；邀请 ≥ 2 人可领 25 日晚 100ml 迷你碰杯热红酒（限量前 30 位）。</p>
+      <div id="qualified-list"></div>
+    </div>
+
+    <div class="card">
+      <h2>三、备忘计数（可选，前台不再繁杂展示）</h2>
+      <p class="tip">如需内部记录可随时更新保存，不强求每日填写。</p>
+      <div class="ember-grid">
+        <div class="ember-item"><label>树上挂件数</label><input id="e-ornaments" type="number" min="0"></div>
+        <div class="ember-item"><label>屋檐信封数</label><input id="e-letters" type="number" min="0"></div>
+        <div class="ember-item"><label>已发盲盒数</label><input id="e-gifts" type="number" min="0"></div>
+        <div class="ember-item"><label>酸奶祝福卡数</label><input id="e-cards" type="number" min="0"></div>
+        <div class="ember-item"><label>目标备忘数</label><input id="e-target" type="number" min="10"></div>
+      </div>
+      <button id="save-embers" class="btn sub" style="width:100%;margin-top:12px">保存内部备忘</button>
+    </div>
+  </div>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var pwd = sessionStorage.getItem('xmas_pwd') || '';
+  var data = null;
+
+  function esc(s) { var e = document.createElement('i'); e.textContent = s == null ? '' : String(s); return e.innerHTML; }
+  function pad4(n) { return 'No.' + String(n).padStart(4, '0'); }
+
+  function api(body) {
+    return fetch('/api/xmas', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    }).then(function (r) {
+      if (r.status === 403) throw new Error('pwd');
+      if (!r.ok) throw new Error('net');
+      return r.json();
+    });
+  }
+
+  function loadAll() {
+    return api({ action: 'admin_overview', pwd: pwd }).then(function (d) {
+      data = d;
+      render();
+    });
+  }
+
+  function render() {
+    if (!data) return;
+    $('stat').textContent = '已登记 ' + data.keepers + ' 位（万圣节老朋友 ' + data.returning_hunters + ' 位）· 碰杯已核销 ' + data.mulled_claimed + ' / 30';
+
+    var e = data.embers || {};
+    $('e-ornaments').value = e.ornaments || 0;
+    $('e-letters').value = e.letters || 0;
+    $('e-gifts').value = e.gifts || 0;
+    $('e-cards').value = e.cards || 0;
+    $('e-target').value = e.target || 200;
+
+    var stalls = data.stalls || [];
+    var sat = stalls.filter(function (s) { return s.status === 'approved' && (s.day_slot === '12.19周六' || s.day_slot === '两天都可'); }).length;
+    var sun = stalls.filter(function (s) { return s.status === 'approved' && (s.day_slot === '12.20周日' || s.day_slot === '两天都可'); }).length;
+    $('stall-summary').textContent = '当前已通过：12.19 周六 ' + sat + '/5 摊 · 12.20 周日 ' + sun + '/5 摊 · 总报名 ' + stalls.length + ' 条';
+
+    var stMap = { pending: '待审核', approved: '已通过', rejected: '已婉拒' };
+    $('stalls-list').innerHTML = stalls.map(function (s) {
+      return '<div class="row">' +
+        '<div class="row-top"><b>' + esc(s.nickname) + '（' + esc(s.day_slot) + '）</b>' +
+        '<div><span class="tag ' + s.status + '">' + stMap[s.status] + '</span> ' +
+        (s.deposit_paid ? '<span class="tag paid">50元押金已收</span>' : '') + '</div></div>' +
+        '<div style="color:#766a5d;margin-top:4px">微信：' + esc(s.wechat) + ' · 品类：' + esc(s.category) + ' · ' + esc(s.t) + '</div>' +
+        '<div style="margin-top:4px">' + esc(s.intro) + '</div>' +
+        '<div class="actions">' +
+          '<button class="btn ok sm" data-stall="' + s.id + '" data-st="approved" data-dep="' + s.deposit_paid + '">通过</button>' +
+          '<button class="btn sub sm" data-stall="' + s.id + '" data-st="rejected" data-dep="' + s.deposit_paid + '">婉拒</button>' +
+          '<button class="btn sub sm" data-stall="' + s.id + '" data-st="' + s.status + '" data-dep="' + (!s.deposit_paid) + '">' + (s.deposit_paid ? '撤回押金标记' : '标记已交50元押金') + '</button>' +
+        '</div></div>';
+    }).join('') || '<div class="row" style="color:#766a5d">暂时还没有摊位报名</div>';
+
+    var q = data.qualified || [];
+    var twoPlus = q.filter(function (x) { return x.invites >= 2; }).length;
+    $('mulled-summary').textContent = '邀请 ≥ 2 人共 ' + twoPlus + ' 位 · 已领迷你碰杯热红酒 ' + data.mulled_claimed + ' / 30 位';
+    $('qualified-list').innerHTML = q.map(function (x) {
+      var canMulled = x.invites >= 2;
+      return '<div class="row"><div class="row-top">' +
+        '<div><b>' + pad4(x.no) + '</b> ' + esc(x.cn) + (x.old_no ? ' <span class="tag">老朋友</span>' : '') +
+        ' · 已邀 <b>' + x.invites + '</b> 人</div>' +
+        (canMulled
+          ? '<button class="btn ' + (x.mulled_claimed ? 'sub' : 'ok') + ' sm" data-mulled-no="' + x.no + '" data-claimed="' + (!x.mulled_claimed) + '">' +
+            (x.mulled_claimed ? '已领碰杯酒（点此撤回）' : '核销碰杯热红酒') + '</button>'
+          : '<span class="tag">一阶（半价/火漆）</span>') +
+        '</div></div>';
+    }).join('') || '<div class="row" style="color:#766a5d">暂时还没有带邀请记录的朋友</div>';
+  }
+
+  $('save-embers').onclick = function () {
+    var btn = this;
+    btn.disabled = true;
+    api({
+      action: 'admin_set_embers',
+      pwd: pwd,
+      ornaments: Number($('e-ornaments').value || 0),
+      letters: Number($('e-letters').value || 0),
+      gifts: Number($('e-gifts').value || 0),
+      cards: Number($('e-cards').value || 0),
+      target: Number($('e-target').value || 200)
+    }).then(function () {
+      alert('进度数字已保存，前台已更新');
+      return loadAll();
+    }).catch(function () { alert('保存失败'); })
+      .then(function () { btn.disabled = false; });
+  };
+
+  $('stalls-list').onclick = function (e) {
+    var b = e.target.closest('button[data-stall]'); if (!b) return;
+    b.disabled = true;
+    api({
+      action: 'admin_update_stall',
+      pwd: pwd,
+      stall_id: Number(b.dataset.stall),
+      status: b.dataset.st,
+      deposit_paid: b.dataset.dep === 'true'
+    }).then(loadAll).catch(function () { alert('更新失败'); b.disabled = false; });
+  };
+
+  $('qualified-list').onclick = function (e) {
+    var b = e.target.closest('button[data-mulled-no]'); if (!b) return;
+    var claimed = b.dataset.claimed === 'true';
+    if (claimed && data.mulled_claimed >= 30 && !confirm('已经满 30 位了，确定仍要核销？')) return;
+    b.disabled = true;
+    api({
+      action: 'admin_toggle_mulled',
+      pwd: pwd,
+      keeper_no: Number(b.dataset.mulledNo),
+      claimed: claimed
+    }).then(loadAll).catch(function () { alert('更新失败'); b.disabled = false; });
+  };
+
+  function enter() {
+    loadAll().then(function () {
+      sessionStorage.setItem('xmas_pwd', pwd);
+      $('login-box').hidden = true;
+      $('panel').hidden = false;
+    }).catch(function (e) {
+      $('err').textContent = e.message === 'pwd' ? '密码不对' : '连接不上，请确认已运行 supabase-xmas.sql';
+      sessionStorage.removeItem('xmas_pwd');
+    });
+  }
+
+  $('login').onclick = function () { pwd = $('pwd').value.trim(); if (pwd) enter(); };
+  $('pwd').onkeydown = function (e) { if (e.key === 'Enter') $('login').click(); };
+  $('reload').onclick = loadAll;
+  if (pwd) enter();
+})();
+</script>
+</body>
+</html>
