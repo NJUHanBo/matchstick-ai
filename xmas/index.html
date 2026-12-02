@@ -27,7 +27,7 @@
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { background: var(--bg); color-scheme: dark; }
+  html { background: var(--bg); color-scheme: dark; scroll-behavior: smooth; }
   body {
     font-family: var(--serif);
     color: var(--ink);
@@ -120,15 +120,30 @@
     text-align: left;
   }
   .rm-item {
+    position: relative;
+    display: block;
+    text-decoration: none;
     border: 1px solid var(--line-soft);
     background: rgba(16, 26, 44, .64);
     border-radius: 5px;
     padding: 10px 11px;
+    transition: border-color .15s, background .15s, transform .12s;
   }
+  .rm-item::after {
+    content: "↓";
+    position: absolute;
+    right: 9px; top: 9px;
+    font-family: var(--sans);
+    font-size: 11px;
+    color: var(--gold);
+    opacity: .55;
+  }
+  .rm-item:active { transform: translateY(1px); border-color: var(--gold); }
   .rm-item.hot {
     border-color: rgba(236, 198, 120, .48);
     background: rgba(184, 41, 46, .18);
   }
+  .act { scroll-margin-top: 18px; }
   .rm-tag {
     display: block;
     font-family: var(--sans);
@@ -751,26 +766,26 @@
     </div>
 
     <div class="roadmap">
-      <div class="rm-item">
+      <a class="rm-item" href="#act-1">
         <span class="rm-tag">第 1 周末 · 12.05—06</span>
         <b>一起装扮圣诞树</b>
         <span>给门外 2.4&nbsp;米的大树挂装饰</span>
-      </div>
-      <div class="rm-item">
+      </a>
+      <a class="rm-item" href="#act-2">
         <span class="rm-tag">第 2 周末 · 12.12—13</span>
         <b>包冰皮酸奶饺子</b>
         <span>冰皮包水果和酸奶，需预约</span>
-      </div>
-      <div class="rm-item">
+      </a>
+      <a class="rm-item" href="#act-3">
         <span class="rm-tag">第 3 周末 · 12.19—20</span>
         <b>圣诞微型市集</b>
         <span>周六日下午，每天限 5 摊</span>
-      </div>
-      <div class="rm-item hot">
+      </a>
+      <a class="rm-item hot" href="#act-4">
         <span class="rm-tag">第 4 周末 · 12.25—27</span>
         <b>亮灯，发圣诞礼物盲盒</b>
         <span>25 日晚 19:00 亮灯，圣诞老人发礼</span>
-      </div>
+      </a>
     </div>
     <p class="daily-hint"><b>12.05 起整个月随时都能来</b>：给门外的大树挂一件装饰，喝一杯无酒精热红酒或一碗圣诞酸奶，再写一封时间胶囊信挂在屋檐下，明年 12 月回来拆。</p>
   </section>
@@ -844,7 +859,7 @@
   <!-- 分层清楚的四周四幕电影绘本 -->
   <section class="acts">
     <!-- 第 1 周末：一起装圣诞树 & 开启整月日常 -->
-    <article class="act">
+    <article id="act-1" class="act">
       <div class="act-label">
         <span class="act-badge">第 1 周末</span>
         <span class="act-when">12.05—06 周六日 · 之后整个月都能来</span>
@@ -863,7 +878,7 @@
     </article>
 
     <!-- 第 2 周末：冰皮酸奶饺子手作 -->
-    <article class="act">
+    <article id="act-2" class="act">
       <div class="act-label">
         <span class="act-badge">第 2 周末</span>
         <span class="act-when">12.12—13 周六日 · 需预约</span>
@@ -881,7 +896,7 @@
     </article>
 
     <!-- 第 3 周末：圣诞微型市集 -->
-    <article class="act">
+    <article id="act-3" class="act">
       <div class="act-label">
         <span class="act-badge">第 3 周末</span>
         <span class="act-when">12.19—20 周六日 · 14:30—17:30</span>
@@ -907,7 +922,7 @@
     </article>
 
     <!-- 第 4 周末（压轴）：亮灯夜 & 圣诞老人发盲盒 -->
-    <article class="act">
+    <article id="act-4" class="act">
       <div class="act-label">
         <span class="act-badge peak">第 4 周末 · 压轴</span>
         <span class="act-when">12.25—27 · 25 日晚 19:00 亮灯</span>
