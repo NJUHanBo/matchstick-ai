@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>点亮圣诞树 · 奇奇妙妙屋 2026 圣诞月</title>
-<meta name="description" content="12.05—27 挂树寄信喝热红酒 · 12.19—20 圣诞微型市集 · 12.25 晚七点亮灯与圣诞老人发盲盒。">
+<meta name="description" content="12.05—06 一起装圣诞树 · 12.12—13 包冰皮酸奶饺子 · 12.19—20 圣诞微型市集 · 12.25 晚七点亮灯与圣诞老人发盲盒。">
 <meta property="og:title" content="点亮圣诞树 · 奇奇妙妙屋 2026 圣诞月">
-<meta property="og:description" content="12.19—20 圣诞市集，12.25 晚七点门外大树亮灯，圣诞老人背着几十份盲盒亲自到店发礼与换礼。">
+<meta property="og:description" content="四周四件好玩的事：装圣诞树、包酸奶饺子、逛圣诞市集，12.25 晚亮灯并由圣诞老人亲自发盲盒。">
 <meta property="og:image" content="/xmas/assets/share.jpg">
 <meta name="theme-color" content="#10192b">
 <style>
@@ -111,10 +111,10 @@
     letter-spacing: .1em;
   }
 
-  /* 一眼看懂的总览导览条 */
+  /* 一眼看懂的 2×2 四个周末导览 */
   .roadmap {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 8px;
     margin-top: 14px;
     text-align: left;
@@ -123,7 +123,7 @@
     border: 1px solid var(--line-soft);
     background: rgba(16, 26, 44, .64);
     border-radius: 5px;
-    padding: 9px 8px;
+    padding: 10px 11px;
   }
   .rm-item.hot {
     border-color: rgba(236, 198, 120, .48);
@@ -132,14 +132,14 @@
   .rm-tag {
     display: block;
     font-family: var(--sans);
-    font-size: 10.5px;
+    font-size: 11px;
     color: var(--gold);
     letter-spacing: .04em;
     margin-bottom: 2px;
   }
   .rm-item b {
     display: block;
-    font-size: 13px;
+    font-size: 14px;
     line-height: 1.4;
     color: #fff6df;
     font-weight: 700;
@@ -147,10 +147,61 @@
   .rm-item span {
     display: block;
     font-family: var(--sans);
-    font-size: 11px;
+    font-size: 11.5px;
     color: var(--muted);
     line-height: 1.45;
     margin-top: 2px;
+  }
+  .daily-hint {
+    margin-top: 10px;
+    font-family: var(--sans);
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+  .daily-hint b { color: var(--gold); font-weight: 600; }
+
+  /* 前情提要回顾卡 */
+  .prev-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 16px;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: rgba(26, 16, 42, .68);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .32);
+    text-decoration: none;
+  }
+  .prev-card img {
+    flex: none;
+    width: 64px;
+    height: 64px;
+    border-radius: 4px;
+    object-fit: cover;
+    border: 1px solid rgba(236, 198, 120, .38);
+  }
+  .prev-card .pv-meta { min-width: 0; flex: 1; }
+  .prev-card .pv-kicker {
+    display: block;
+    font-family: var(--sans);
+    font-size: 11px;
+    color: var(--gold);
+    letter-spacing: .12em;
+  }
+  .prev-card .pv-title {
+    display: block;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #fff6df;
+    margin: 2px 0;
+  }
+  .prev-card .pv-sub {
+    display: block;
+    font-family: var(--sans);
+    font-size: 12px;
+    color: var(--muted);
   }
 
   /* ===== 卡片与按钮 ===== */
@@ -700,21 +751,27 @@
 
     <div class="roadmap">
       <div class="rm-item">
-        <span class="rm-tag">整月随时来</span>
-        <b>挂树 · 寄信</b>
-        <span>挂装饰 · 喝热红酒</span>
+        <span class="rm-tag">第 1 周末 · 12.05—06</span>
+        <b>一起装扮圣诞树</b>
+        <span>挂装饰 · 屋檐寄信 · 热红酒上线</span>
       </div>
       <div class="rm-item">
-        <span class="rm-tag">12.19—20</span>
-        <b>圣诞小市集</b>
-        <span>二楼走廊 · 限五摊</span>
+        <span class="rm-tag">第 2 周末 · 12.12—13</span>
+        <b>包冰皮酸奶饺子</b>
+        <span>提前暖冬至 · 冰皮水果酸奶手作</span>
+      </div>
+      <div class="rm-item">
+        <span class="rm-tag">第 3 周末 · 12.19—20</span>
+        <b>圣诞微型市集</b>
+        <span>二楼紫藤走廊 · 每天限五摊</span>
       </div>
       <div class="rm-item hot">
-        <span class="rm-tag">12.25 晚—27</span>
-        <b>亮灯 · 发盲盒</b>
-        <span>圣诞老人亲自发礼</span>
+        <span class="rm-tag">压轴 · 12.25 晚—27</span>
+        <b>亮灯 & 圣诞老人发盲盒</b>
+        <span>点亮大树 · 任意点单或换礼领盲盒</span>
       </div>
     </div>
+    <p class="daily-hint">（<b>12.05 起整月随时可玩</b>：往门外大树挂装饰、喝无酒精热红酒与圣诞酸奶、在屋檐寄一封明年拆的信）</p>
   </section>
 
   <!-- 亮灯夜预约登记 / 电子圣诞证 -->
@@ -774,37 +831,64 @@
     </div>
   </section>
 
-  <!-- 极短刊首语 -->
+  <!-- 极短刊首语 + 万圣节前情提要 -->
   <section class="story">
     <p class="story-kicker">· 奇 奇 妙 妙 屋 十 二 月 ·</p>
     <p>万圣节跑出去的四十二只小怪物都安安全全回屋了。进了十二月，仙林天冷下来，Kiki 在门外立起了一棵 2.4 米的大圣诞树，黑芝麻凯蒂猫也乖乖戴上小红帽，当起了屋檐下的圣诞小邮差。</p>
-    <p>整个十二月不用记复杂规则：平时随时来挂装饰、写封给明年的信；圣诞前周末逛一场热乎的小市集；圣诞周末一起把大树点亮，找圣诞老人领一份神秘盲盒。</p>
+    <p>这个十二月一共四个周末，每周清清爽爽就玩一件事：先一起把大树装扮起来，再包一顿冰皮酸奶饺子，圣诞前逛一场小市集，最后一起点亮大树、找圣诞老人领盲盒。</p>
+
+    <a class="prev-card" href="/hunt/">
+      <img src="/hunt/assets/share.jpg" alt="2026 万圣节《赏金猎人》回顾">
+      <div class="pv-meta">
+        <span class="pv-kicker">前 情 提 要 · 2026 万 圣 节 回 顾</span>
+        <span class="pv-title">《赏金猎人》：四十二只小怪物是怎么回家的</span>
+        <span class="pv-sub">去看看 153 位猎人留下的捉怪记录与通缉令墙 →</span>
+      </div>
+    </a>
   </section>
 
-  <!-- 分层清楚的三幕内容：1 整月日常 / 2 圣诞前市集 / 3 圣诞压轴发盲盒 -->
+  <!-- 分层清楚的四周四幕电影绘本 -->
   <section class="acts">
-    <!-- 第一幕：整月日常 -->
+    <!-- 第 1 周末：一起装圣诞树 & 开启整月日常 -->
     <article class="act">
       <div class="act-label">
-        <span class="act-badge">整月日常</span>
-        <span class="act-when">12.05 — 12.27 · 随时到店都能玩</span>
+        <span class="act-badge">第 1 周末</span>
+        <span class="act-when">12.05 — 12.06 开场 · 后续整月随时可玩</span>
       </div>
       <div class="act-frame">
-        <img src="./assets/scene-eaves.jpg" alt="给圣诞树挂装饰、屋檐时间胶囊与冬日热红酒" loading="lazy">
-        <h3 class="act-title">门外挂树，屋檐寄信</h3>
+        <img src="./assets/scene-eaves.jpg" alt="一起装扮圣诞树、屋檐时间胶囊与冬日热红酒" loading="lazy">
+        <h3 class="act-title">一起装扮圣诞树 · 屋檐邮局开张</h3>
       </div>
       <div class="act-body">
         <ul class="act-list">
-          <li><b>给 2.4 米大树挂一件装饰：</b>门外大树本周末立起，欢迎随手往树上挂一件小挂件；屋里同步上线<b>无酒精圣诞热红酒</b>与<b>圣诞主题酸奶</b>（随碗附带上一位客人留下的手写祝福卡，也可以写一张留给下一位）。</li>
-          <li><b>屋檐时间胶囊邮局：</b>店里备好信封和信纸，写一封给明年自己或身边人的信，封口夹在室内屋檐绳上，全程保密，等明年十二月再回来拆。</li>
+          <li><b>本周末一起来把大树装扮起来：</b>门外 2.4 米大圣诞树与室内树正式立好，欢迎来一起挂灯串、系松果、放上你亲手挑的小装饰。</li>
+          <li><b>两件整月随时能玩的小事同步开启：</b>上线<b>无酒精圣诞热红酒</b>与<b>圣诞主题酸奶</b>（随碗附带上一位客人留下的手写祝福卡）；室内屋檐拉起<b>时间胶囊邮局</b>，写一封给明年自己或身边人的信封口挂上屋檐，全程保密，明年十二月回来拆。</li>
         </ul>
       </div>
     </article>
 
-    <!-- 第二幕：圣诞前周末节点 -->
+    <!-- 第 2 周末：冰皮酸奶饺子手作 -->
     <article class="act">
       <div class="act-label">
-        <span class="act-badge">特别周末 ①</span>
+        <span class="act-badge">第 2 周末</span>
+        <span class="act-when">12.12 — 12.13 · 提前过冬至手作专场</span>
+      </div>
+      <div class="act-frame">
+        <img src="./assets/scene-dumpling.jpg" alt="冬至冰皮酸奶饺子手作专场" loading="lazy">
+        <h3 class="act-title">一起包冰皮酸奶饺子</h3>
+      </div>
+      <div class="act-body">
+        <ul class="act-list">
+          <li><b>趁冬至前先热热闹闹包一顿甜饺子：</b>在暖乎乎的屋里用软糯冰皮包进浓稠酸奶、新鲜草莓、青提与饼干碎，小朋友、情侣或三五好友都适合一起动手。</li>
+          <li><b>预约方式：</b>具体场次与名额请加页面底部的「奇奇妙妙屋小助手」微信提前占座。</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- 第 3 周末：圣诞微型市集 -->
+    <article class="act">
+      <div class="act-label">
+        <span class="act-badge">第 3 周末</span>
         <span class="act-when">12.19 — 12.20 · 周六日 14:30 — 17:30</span>
       </div>
       <div class="act-frame">
@@ -827,10 +911,10 @@
       </div>
     </article>
 
-    <!-- 第三幕：圣诞压轴大周末 -->
+    <!-- 第 4 周末（压轴）：亮灯夜 & 圣诞老人发盲盒 -->
     <article class="act">
       <div class="act-label">
-        <span class="act-badge peak">圣诞压轴 ②</span>
+        <span class="act-badge peak">第 4 周末 · 压轴</span>
         <span class="act-when">12.25 晚亮灯 · 12.25 — 12.27</span>
       </div>
       <div class="act-frame">
@@ -878,7 +962,7 @@
   </section>
 
   <section class="helper" id="helper">
-    <p>加奇奇妙妙屋小助手微信，<br>进圣诞群、确认 12.19–20 市集摊位，也能顺便打听冬至小彩蛋与手作寄卖。</p>
+    <p>加奇奇妙妙屋小助手微信，<br>进圣诞群、预约 12.12–13 酸奶饺子手作、确认 12.19–20 市集摊位。</p>
     <img src="./assets/helper-qr.jpg" alt="奇奇妙妙屋小助手" onerror="document.getElementById('helper').hidden = true">
   </section>
 
