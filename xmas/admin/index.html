@@ -97,22 +97,22 @@
 
     <div class="card">
       <h2>一、圣诞市集摊位报名（12.19—20，每天限 5 摊）</h2>
-      <p class="tip" id="stall-summary">通过后经小助手收 50 元防鸽押金，收到后点「标记已交押金」。</p>
+      <p class="tip" id="stall-summary">通过后经小助手收 50 元占位押金，收到后点「标记已交押金」。</p>
       <div id="stalls-list"></div>
     </div>
 
     <div class="card">
-      <h2>二、邀请达标与 12.25 碰杯热红酒核销</h2>
-      <p class="tip" id="mulled-summary">邀请 ≥ 1 人享第二杯半价或火漆升级；邀请 ≥ 2 人可领 25 日晚 100ml 迷你碰杯热红酒（限量前 30 位）。</p>
+      <h2>二、邀请达标名单</h2>
+      <p class="tip" id="mulled-summary">邀请 ≥ 1 位朋友领证，到店享热红酒或圣诞酸奶第二份半价，或时间胶囊信升级火漆封口与圣诞小挂件。</p>
       <div id="qualified-list"></div>
     </div>
 
     <div class="card">
-      <h2>三、备忘计数（可选，前台不再繁杂展示）</h2>
-      <p class="tip">如需内部记录可随时更新保存，不强求每日填写。</p>
+      <h2>三、备忘计数（可选，前台不展示）</h2>
+      <p class="tip">需要内部记录时随时更新保存，不必每天填写。</p>
       <div class="ember-grid">
         <div class="ember-item"><label>树上挂件数</label><input id="e-ornaments" type="number" min="0"></div>
-        <div class="ember-item"><label>屋檐信封数</label><input id="e-letters" type="number" min="0"></div>
+        <div class="ember-item"><label>时间胶囊信数</label><input id="e-letters" type="number" min="0"></div>
         <div class="ember-item"><label>已发盲盒数</label><input id="e-gifts" type="number" min="0"></div>
         <div class="ember-item"><label>酸奶祝福卡数</label><input id="e-cards" type="number" min="0"></div>
         <div class="ember-item"><label>目标备忘数</label><input id="e-target" type="number" min="10"></div>
@@ -151,7 +151,7 @@
 
   function render() {
     if (!data) return;
-    $('stat').textContent = '已登记 ' + data.keepers + ' 位（万圣节老朋友 ' + data.returning_hunters + ' 位）· 碰杯已核销 ' + data.mulled_claimed + ' / 30';
+    $('stat').textContent = '已登记 ' + data.keepers + ' 位（万圣节老朋友 ' + data.returning_hunters + ' 位）';
 
     var e = data.embers || {};
     $('e-ornaments').value = e.ornaments || 0;
@@ -181,17 +181,12 @@
     }).join('') || '<div class="row" style="color:#766a5d">暂时还没有摊位报名</div>';
 
     var q = data.qualified || [];
-    var twoPlus = q.filter(function (x) { return x.invites >= 2; }).length;
-    $('mulled-summary').textContent = '邀请 ≥ 2 人共 ' + twoPlus + ' 位 · 已领迷你碰杯热红酒 ' + data.mulled_claimed + ' / 30 位';
+    $('mulled-summary').textContent = '邀请 ≥ 1 位朋友领证共 ' + q.length + ' 位（到店享第二份半价或火漆升级）';
     $('qualified-list').innerHTML = q.map(function (x) {
-      var canMulled = x.invites >= 2;
       return '<div class="row"><div class="row-top">' +
         '<div><b>' + pad4(x.no) + '</b> ' + esc(x.cn) + (x.old_no ? ' <span class="tag">老朋友</span>' : '') +
         ' · 已邀 <b>' + x.invites + '</b> 人</div>' +
-        (canMulled
-          ? '<button class="btn ' + (x.mulled_claimed ? 'sub' : 'ok') + ' sm" data-mulled-no="' + x.no + '" data-claimed="' + (!x.mulled_claimed) + '">' +
-            (x.mulled_claimed ? '已领碰杯酒（点此撤回）' : '核销碰杯热红酒') + '</button>'
-          : '<span class="tag">一阶（半价/火漆）</span>') +
+        '<span class="tag approved">可享半价 / 火漆升级</span>' +
         '</div></div>';
     }).join('') || '<div class="row" style="color:#766a5d">暂时还没有带邀请记录的朋友</div>';
   }
@@ -208,7 +203,7 @@
       cards: Number($('e-cards').value || 0),
       target: Number($('e-target').value || 200)
     }).then(function () {
-      alert('进度数字已保存，前台已更新');
+      alert('备忘数字已保存');
       return loadAll();
     }).catch(function () { alert('保存失败'); })
       .then(function () { btn.disabled = false; });
